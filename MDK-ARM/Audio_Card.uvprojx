@@ -540,6 +540,11 @@
               <FileType>1</FileType>
               <FilePath>..\BSP\Src\ADC.c</FilePath>
             </File>
+            <File>
+              <FileName>lan8720a.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\Src\lan8720a.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -747,6 +752,16 @@
               <FileName>stm32h7xx_hal_dma2d.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_dma2d.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7xx_hal_eth.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_eth.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7xx_hal_eth_ex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_eth_ex.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -1405,7 +1405,7 @@ static HAL_StatusTypeDef USB_CoreReset(USB_OTG_GlobalTypeDef *USBx)
   {
     count++;
 
-    if (count > HAL_USB_TIMEOUT)
+    if (count > 0x1000000)
     {
       return HAL_TIMEOUT;
     }

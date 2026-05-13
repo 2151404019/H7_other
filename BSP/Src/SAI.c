@@ -199,7 +199,7 @@ void SAI_BSP_Init(uint32_t AudioFreq)
 	{
 		
 	}
-	myprintf("The AudioFreq id %x\r\n", AudioFreq);
+//	myprintf("The AudioFreq id %x\r\n", AudioFreq);
   hsai_BlockA1.Init.AudioFrequency       = SAI_AUDIO_FREQUENCY_48K;
   hsai_BlockA1.Init.AudioMode            = SAI_MODEMASTER_TX;
   hsai_BlockA1.Init.NoDivider            = SAI_MASTERDIVIDER_ENABLE;

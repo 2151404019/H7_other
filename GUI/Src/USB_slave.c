@@ -365,7 +365,6 @@ static void USB_Slave_ctrl_cb(lv_event_t * e)
 		
 		lv_obj_align(btn, LV_ALIGN_CENTER, -40, 0);
 		
-		
 		if(USB_Device == HID_Slave)			//HID设备开启软件定时器定时发送触摸&键盘数据
 		{
 			HID_Timer = lv_timer_create(HID_Timer_cb, 10, NULL);

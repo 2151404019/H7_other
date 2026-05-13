@@ -1,7 +1,6 @@
 #include "lvgl.h"
 
 #include "GT911.h"
-#include "lpuart.h"
 
 //volatile lv_indev_data_t *GetPoint;
 
