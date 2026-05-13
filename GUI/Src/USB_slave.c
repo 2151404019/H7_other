@@ -350,6 +350,13 @@ static void USB_Slave_ctrl_cb(lv_event_t * e)
 
 	if (USB_Slave_State == 0)
 	{
+		USB_Device = Get_USB_Slave(USB_Slave_Str);		//获取选中类型并init_USB
+		
+		if(MX_USB_DEVICE_Init() != USBD_OK)
+		{
+			return;
+		}
+		
 		btn = lv_event_get_target(e);
 		label = lv_obj_get_child(btn, 0);
 	
@@ -358,8 +365,6 @@ static void USB_Slave_ctrl_cb(lv_event_t * e)
 		
 		lv_obj_align(btn, LV_ALIGN_CENTER, -40, 0);
 		
-		USB_Device = Get_USB_Slave(USB_Slave_Str);		//获取选中类型并init_USB
-		MX_USB_DEVICE_Init();
 		
 		if(USB_Device == HID_Slave)			//HID设备开启软件定时器定时发送触摸&键盘数据
 		{

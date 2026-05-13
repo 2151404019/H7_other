@@ -75,7 +75,7 @@
   */
 
 /** USB Device initialization function. */
-void MX_USB_DEVICE_Init(void);
+USBD_StatusTypeDef MX_USB_DEVICE_Init(void);
 
 void MX_USB_DEVICE_DeInit(void);
 
