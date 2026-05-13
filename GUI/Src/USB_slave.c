@@ -73,8 +73,7 @@ lv_obj_t * USB_HID_KeyBoard;				//USB_Mouse键盘
 bool USB_HID_Mouse_Right_btn_state;
 uint8_t USB_HID_Mouse_UP_state, USB_HID_Mouse_DOWN_state;
 
-lv_timer_t * TC_Timer;		//触摸定时器发送
-lv_timer_t * KB_Timer;		//键盘定时器发送
+lv_timer_t * HID_Timer;		//HID定时器发送
 
 static USB_Slave_t Get_USB_Slave(char *Str)
 {
@@ -105,7 +104,7 @@ bool Click;											//点击标志
 uint8_t TC_time_cnt;						//计数
 uint8_t KB_Value_Change_flag;		//键盘是否有变化
 bool HID_Object;
-static void TC_Timer_cb()
+static void HID_Timer_cb()
 {
 //	USBD_MOUSE_HID_SendReport(&hUsbDeviceFS, MouseBuff, 4);
 
@@ -275,8 +274,6 @@ static void USB_HID_Mouse_Slider_cb(lv_event_t* e)
 	
 }
 
-lv_obj_t * A_btn;
-lv_obj_t * ctrl_btn;
 static void HID_GUI_Draw(lv_obj_t * obj)
 {
 	USB_HID_Mouse_Right_btn = lv_btn_create(obj);
@@ -309,24 +306,6 @@ static void HID_GUI_Draw(lv_obj_t * obj)
 	USB_HID_Mouse_Right_btn_label = lv_label_create(USB_HID_Mouse_DOWN);
 	lv_label_set_text(USB_HID_Mouse_Right_btn_label, "DOWN");
 	lv_obj_center(USB_HID_Mouse_Right_btn_label);
-	
-//	ctrl_btn = lv_btn_create(obj);
-//	lv_obj_set_size(ctrl_btn, 60, 30);
-//	lv_obj_add_event_cb(ctrl_btn, ctrl_btn_cb, LV_EVENT_CLICKED, NULL);
-//	lv_obj_align(ctrl_btn, LV_ALIGN_TOP_MID, 0, 380);
-//	
-//	USB_HID_Mouse_Right_btn_label = lv_label_create(ctrl_btn);
-//	lv_label_set_text(USB_HID_Mouse_Right_btn_label, "ctrl");
-//	lv_obj_center(USB_HID_Mouse_Right_btn_label);
-//	
-//	A_btn = lv_btn_create(obj);
-//	lv_obj_set_size(A_btn, 60, 30);
-//	lv_obj_add_event_cb(A_btn, A_btn_cb, LV_EVENT_CLICKED, NULL);
-//	lv_obj_align(A_btn, LV_ALIGN_TOP_MID, 80, 380);
-//	
-//	USB_HID_Mouse_Right_btn_label = lv_label_create(A_btn);
-//	lv_label_set_text(USB_HID_Mouse_Right_btn_label, "A");
-//	lv_obj_center(USB_HID_Mouse_Right_btn_label);
 	
 	USB_HID_KeyBoard = lv_keyboard_create(obj);
 	lv_obj_set_style_text_font(USB_HID_KeyBoard, &lv_font_montserrat_12, 0);
@@ -384,7 +363,7 @@ static void USB_Slave_ctrl_cb(lv_event_t * e)
 		
 		if(USB_Device == HID_Slave)			//HID设备开启软件定时器定时发送触摸&键盘数据
 		{
-			TC_Timer = lv_timer_create(TC_Timer_cb, 10, NULL);
+			HID_Timer = lv_timer_create(HID_Timer_cb, 10, NULL);
 			TC_time_cnt = 0;
 			HID_Object = 0;
 			
@@ -417,7 +396,7 @@ static void USB_Slave_ctrl_cb(lv_event_t * e)
 		}
 		if(USB_Device == HID_Slave)
 		{
-			lv_timer_del(TC_Timer);
+			lv_timer_del(HID_Timer);
 			
 			lv_obj_add_flag(USB_HID_Mouse_Right_btn, LV_OBJ_FLAG_HIDDEN);
 			lv_obj_add_flag(USB_HID_Mouse_UP, LV_OBJ_FLAG_HIDDEN);
